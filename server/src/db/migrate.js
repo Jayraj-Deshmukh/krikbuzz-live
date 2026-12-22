@@ -16,10 +16,22 @@ const getConnectionConfig = () => ({
   password: env.DB_PASSWORD,
 
   ...(env.DB_SSL
-    ? { ssl: { rejectUnauthorized: env.DB_SSL_REJECT_UNAUTHORIZED } }
+    ? {
+        ssl: {
+          rejectUnauthorized: env.DB_SSL_REJECT_UNAUTHORIZED,
+          ...(env.DB_SSL_CA_BASE64
+            ? {
+                ca: Buffer.from(
+                  env.DB_SSL_CA_BASE64,
+                  'base64'
+                ).toString('utf8'),
+              }
+            : {}),
+        },
+      }
     : {
-        allowPublicKeyRetrieval: true
-      })
+        allowPublicKeyRetrieval: true,
+      }),
 });
 
 export async function runMigrations({ dbName = env.DB_NAME } = {}) {

@@ -23,6 +23,7 @@ const envSchema = z.object({
   DB_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
   DB_SSL: booleanFromString.default(false),
   DB_SSL_REJECT_UNAUTHORIZED: booleanFromString.default(false),
+  DB_SSL_CA_BASE64: z.string().default(''),
 
   JWT_SECRET: z
     .string()

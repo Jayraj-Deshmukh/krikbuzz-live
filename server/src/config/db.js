@@ -1,3 +1,4 @@
+
 import mysql from 'mysql2/promise';
 import { env } from './env.js';
 
@@ -15,8 +16,22 @@ export function createDbPool(overrides = {}) {
     queueLimit: 0,
     timezone: 'Z',
     multipleStatements: Boolean(overrides.multipleStatements),
+
     ...(env.DB_SSL || overrides.ssl
-      ? { ssl: { rejectUnauthorized: env.DB_SSL_REJECT_UNAUTHORIZED } }
+      ? {
+          ssl: {
+            rejectUnauthorized:
+              env.DB_SSL_REJECT_UNAUTHORIZED,
+            ...(env.DB_SSL_CA_BASE64
+              ? {
+                  ca: Buffer.from(
+                    env.DB_SSL_CA_BASE64,
+                    'base64'
+                  ).toString('utf8'),
+                }
+              : {}),
+          },
+        }
       : {}),
   };
 
