@@ -28,3 +28,7 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Database certificates and secrets
+server/certs/
+server/.env
